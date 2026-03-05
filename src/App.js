@@ -1,23 +1,36 @@
-import logo from './logo.svg';
-import './App.css';
+import { Route, Routes } from "react-router-dom";
+// CSS
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./App.css";
+// Pages & Components
+import Home from "./Pages/Home/Home";
+import Header from "./Components/Header/Header";
+import Product from "./Pages/Product/Product";
+import ProductDetails from "./Pages/ProductDetails/ProductDetails";
+import Login from "./Pages/Login/Login";
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { authUser } from "./Redux/store";
 
 function App() {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    const savedUser = localStorage.getItem("userData");
+    if (savedUser) {
+      dispatch(authUser(JSON.parse(savedUser)));
+    }
+  }, [dispatch]);
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/products" element={<Product />} />
+        <Route path="/products/:productId" element={<ProductDetails />} />
+        <Route path="/login" element={<Login />} />
+      </Routes>
     </div>
   );
 }
