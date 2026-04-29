@@ -31,7 +31,7 @@ const Home = () => {
   // Filtering products by search bar
   const filterProducts = Array.isArray(products)
     ? products.filter((item) =>
-        item.title.toLowerCase().includes(searchKey.toLowerCase())
+        item.title.toLowerCase().includes(searchKey.toLowerCase()),
       )
     : [];
 
@@ -40,7 +40,7 @@ const Home = () => {
     const showData = async () => {
       try {
         const response = await fetch(
-          `https://dummyjson.com/products?limit=${limit}&skip=${skip}`
+          `https://dummyjson.com/products?limit=${limit}&skip=${skip}`,
         );
         const resData = await response.json();
         setTotal(resData.total);
@@ -80,7 +80,7 @@ const Home = () => {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(newData),
-        }
+        },
       );
       const resData = await response.json();
       dispatch(updateProduct(resData));
@@ -146,7 +146,7 @@ const Home = () => {
             <button
               className="btn btn-primary"
               onClick={() => setSkip(skip + limit)}>
-              Show More2
+              Show More
             </button>
           </div>
         )}
